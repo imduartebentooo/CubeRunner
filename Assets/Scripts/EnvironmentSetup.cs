@@ -9,10 +9,10 @@ public class EnvironmentSetup : MonoBehaviour
 {
     [Header("Skybox")]
     public bool useCustomSkybox = true;
-    public Color skyTint = new Color(0.45f, 0.62f, 0.92f, 1f);
-    public Color groundColor = new Color(0.70f, 0.76f, 0.84f, 1f);
-    [Range(0f, 3f)] public float exposure = 1.3f;
-    [Range(0f, 5f)] public float atmosphereThickness = 0.9f;
+    public Color skyTint = new Color(0.5f, 0.5f, 0.5f, 1f);   // neutro = azul natural (um tom azulado aqui deixa o horizonte verde)
+    public Color groundColor = new Color(0.47f, 0.56f, 0.68f, 1f);
+    [Range(0f, 3f)] public float exposure = 1.9f;
+    [Range(0f, 5f)] public float atmosphereThickness = 0.65f;
     [Range(0f, 1f)] public float sunSize = 0.05f;
 
     [Header("Nevoeiro (esconde o fim da pista)")]

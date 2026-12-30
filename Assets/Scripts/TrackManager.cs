@@ -33,8 +33,9 @@ public class TrackManager : MonoBehaviour
     public float maxGapShift = 4.5f;
 
     [Header("Moedas")]
-    public float coinSpacing = 2.5f;
-    [Range(0f, 1f)] public float coinChance = 0.85f;
+    public float coinSpacing = 4f;                              // metros entre moedas
+    [Range(0f, 1f)] public float coinRowChance = 0.55f;         // probabilidade de um troço ter moedas
+    [Range(0f, 1f)] public float coinChance = 0.85f;            // probabilidade de cada moeda aparecer
     public float coinHeight = 0.9f;
 
     readonly List<TrackSegment> segments = new List<TrackSegment>();
@@ -150,7 +151,7 @@ public class TrackManager : MonoBehaviour
         float zA = hasLastRow ? lastRowZ + 2.5f : z - 14f;
         float zB = z - 2.5f;
         float xA = hasLastRow ? lastGap : gap;
-        if (zB > zA)
+        if (zB > zA && Random.value < coinRowChance)
         {
             int n = Mathf.Max(1, Mathf.FloorToInt((zB - zA) / coinSpacing) + 1);
             for (int i = 0; i < n; i++)

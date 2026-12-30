@@ -2,11 +2,19 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Interface: HUD (moedas e distância), dica de controlos e ecrã de Game Over com botão de reinício.
+/// Interface: menu inicial, HUD (moedas e distância), dica de controlos e ecrã de Game Over com botão de reinício.
 /// </summary>
 public class GameUI : MonoBehaviour
 {
+    [Header("Menu inicial")]
+    public GameObject menuPanel;
+    public Text menuBestText;
+    public Button playButton;
+    public Button quitButton;
+
     [Header("HUD")]
+    public GameObject coinsPanel;
+    public GameObject distancePanel;
     public Text coinsText;
     public Text distanceText;
     public GameObject hintPanel;
@@ -39,6 +47,8 @@ public class GameUI : MonoBehaviour
         }
 
         if (restartButton != null) restartButton.onClick.AddListener(OnRestartClicked);
+        if (playButton != null) playButton.onClick.AddListener(OnPlayClicked);
+        if (quitButton != null) quitButton.onClick.AddListener(OnQuitClicked);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
@@ -51,8 +61,26 @@ public class GameUI : MonoBehaviour
         }
     }
 
+    public void ShowMenu(float best)
+    {
+        SetHudVisible(false);
+        if (hintPanel != null) hintPanel.SetActive(false);
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (menuPanel != null) menuPanel.SetActive(true);
+        if (menuBestText != null)
+            menuBestText.text = best > 0f ? "Recorde: " + Mathf.FloorToInt(best) + " m" : "";
+    }
+
+    void SetHudVisible(bool visible)
+    {
+        if (coinsPanel != null) coinsPanel.SetActive(visible);
+        if (distancePanel != null) distancePanel.SetActive(visible);
+    }
+
     public void ShowHud()
     {
+        if (menuPanel != null) menuPanel.SetActive(false);
+        SetHudVisible(true);
         lastCoins = -1;
         lastDistance = -1;
         hintTimer = hintDuration;
@@ -83,6 +111,16 @@ public class GameUI : MonoBehaviour
         if (finalCoinsText != null) finalCoinsText.text = "Moedas: " + coins;
         if (bestText != null)
             bestText.text = novoRecorde ? "NOVO RECORDE!" : "Recorde: " + Mathf.FloorToInt(best) + " m";
+    }
+
+    void OnPlayClicked()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.PlayFromMenu();
+    }
+
+    void OnQuitClicked()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.QuitGame();
     }
 
     void OnRestartClicked()

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Controla o estado do jogo: pontuação, distância, Game Over e reinício.
+/// Controla o estado do jogo: menu inicial, pontuação, distância, Game Over e reinício.
 /// Também cria os sons (gerados por código, não precisa de ficheiros de áudio).
 /// </summary>
 public class GameManager : MonoBehaviour
@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public float Distance { get; private set; }
     public float BestDistance { get; private set; }
     public bool IsPlaying { get; private set; }
+    public bool InMenu { get; private set; }
 
     const string BestKey = "CubeRunner_BestDistance";
 
@@ -47,23 +48,67 @@ public class GameManager : MonoBehaviour
     {
         BestDistance = PlayerPrefs.GetFloat(BestKey, 0f);
         startZ = player.transform.position.z;
-        StartRun();
+        ShowMenu();
     }
 
     void Update()
     {
+        if (InMenu)
+        {
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) PlayFromMenu();
+            return;
+        }
+
         if (IsPlaying)
         {
             Distance = Mathf.Max(0f, player.transform.position.z - startZ);
             ui.UpdateHud(Coins, Distance);
         }
 
-        if (Input.GetKeyDown(KeyCode.R)) RestartGame();
+        if (Input.GetKeyDown(KeyCode.Escape)) ShowMenu();
+        else if (Input.GetKeyDown(KeyCode.R)) RestartGame();
         else if (gameOverShown && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
             RestartGame();
     }
 
+    /// <summary>Mostra o menu inicial, com a pista pronta e o cubo parado atrás.</summary>
+    public void ShowMenu()
+    {
+        StopAllCoroutines();
+        PrepareRun();
+        InMenu = true;
+        IsPlaying = false;
+        player.enabled = false;                 // sem forças: o cubo fica parado
+        ui.ShowMenu(BestDistance);
+    }
+
+    /// <summary>Botão JOGAR (ou ESPAÇO / ENTER) no menu inicial.</summary>
+    public void PlayFromMenu()
+    {
+        if (InMenu) StartRun();
+    }
+
+    /// <summary>Botão SAIR no menu inicial.</summary>
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     void StartRun()
+    {
+        PrepareRun();
+        InMenu = false;
+        player.enabled = true;
+        ui.ShowHud();
+        IsPlaying = true;
+    }
+
+    /// <summary>Repõe pontuação, cubo, pista e câmara no início.</summary>
+    void PrepareRun()
     {
         Coins = 0;
         Distance = 0f;
@@ -72,8 +117,6 @@ public class GameManager : MonoBehaviour
         player.ResetPlayer();
         track.Build();
         if (cameraFollow != null) cameraFollow.Snap();
-        ui.ShowHud();
-        IsPlaying = true;
     }
 
     public void RestartGame()
