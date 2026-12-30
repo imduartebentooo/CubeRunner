@@ -1,0 +1,64 @@
+CUBE RUNNER  -  Projeto Unity 3D (Endless Runner)
+==================================================
+
+COMO ABRIR
+1. Extrai o ZIP (fica uma pasta "CubeRunner").
+2. Unity Hub > Add > Add project from disk > escolhe a pasta "CubeRunner".
+3. Versao recomendada: Unity 2022.3 LTS (render pipeline "Built-in").
+   - Se o Hub pedir outra versao, escolhe a que tens instalada (2021 LTS, 2022 LTS ou Unity 6)
+     e aceita o upgrade do projeto.
+4. Quando abrir, a cena CubeRunner abre sozinha. Se vires uma cena vazia, faz duplo clique em
+   Assets/Scenes/CubeRunner.unity.
+5. Carrega em PLAY. Nao ha mais nada para configurar.
+
+CONTROLOS
+- Seta esquerda ou A  : cubo para a esquerda
+- Seta direita  ou D  : cubo para a direita
+- Avanco: automatico
+- R (a qualquer momento) ou ESPACO / ENTER (no Game Over): reiniciar
+
+REGRAS
+- Recolhe moedas douradas (+1 ponto cada).
+- Bater num obstaculo = Game Over.
+- A velocidade e a dificuldade aumentam com a distancia.
+- O recorde de distancia fica guardado.
+
+ONDE ESTA CADA TEMA DA AULA
+- Objetos 3D e componentes ........ Hierarquia: Player, Track, TrackSegment_*, Obstaculos e Moedas (Prefabs)
+- Rigidbody ....................... objeto "Player" > componente Rigidbody (ver valores no Inspector)
+- Use Gravity ..................... ligado no Player
+- Mass ............................ 1
+- Drag / Angular Drag ............. 0.2 / 0.05   (experimenta valores diferentes)
+- Is Kinematic .................... desligado no Player (precisa de fisica)
+- Interpolate ..................... Interpolate (movimento suave da camara e do cubo)
+- Collision Detection ............. Continuous Dynamic (nao atravessa obstaculos a alta velocidade)
+- Constraints ..................... Freeze Rotation X/Y/Z (o cubo nao tomba); ao perder, o script
+                                    liberta as constraints e o cubo cai/roda com o impacto
+- Colliders ....................... BoxCollider (cubo, pista, grades, obstaculos), SphereCollider "Is Trigger" (moedas)
+- Deteccao de colisoes ............ PlayerController.cs: OnCollisionEnter (obstaculos) e OnTriggerEnter (moedas)
+- AddForce() ...................... PlayerController.cs > FixedUpdate (avanco e movimento lateral por forcas)
+- Scripts C# nos objetos .......... Assets/Scripts (ver abaixo)
+- Skybox e iluminacao ............. Directional Light (sombras suaves), Skybox procedural azul claro
+                                    (EnvironmentSetup.cs) e nevoeiro. Podes alterar tudo em
+                                    Window > Rendering > Lighting e no Inspector do objeto "GameManager".
+
+SCRIPTS (Assets/Scripts)
+- PlayerController  - movimento do cubo com Rigidbody + AddForce, colisoes, morte
+- CameraFollow      - camara atras e ligeiramente acima, segue com suavidade
+- TrackManager      - pista infinita, obstaculos (com sempre um corredor livre) e moedas
+- TrackSegment      - segmento de pista reutilizavel
+- Obstacle / Coin   - obstaculo (mata) e moeda (gira e e recolhida)
+- GameManager       - pontuacao, distancia, Game Over, reinicio, sons gerados por codigo
+- GameUI            - HUD e ecra de Game Over com botao
+- EnvironmentSetup  - skybox, nevoeiro e sombras
+
+EXPERIMENTA (no Inspector, com o jogo parado ou a correr)
+- Player > Rigidbody: Mass, Drag, Use Gravity...
+- Player > PlayerController: Start Speed, Max Speed, Lateral Speed
+- Track > TrackManager: Gap Half Start/End (largura da passagem), Coin Chance...
+- Main Camera > CameraFollow: Offset (distancia/altura da camara)
+
+NOTA
+Este projeto foi construido ficheiro a ficheiro (cena, prefabs, materiais e scripts), sem ser
+aberto no Unity durante a criacao. Se a Console mostrar algum erro vermelho ao abrir, copia a
+mensagem exata e envia-a para ser corrigida.
