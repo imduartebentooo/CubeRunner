@@ -12,10 +12,12 @@ COMO ABRIR
 5. Carrega em PLAY. Nao ha mais nada para configurar.
 
 CONTROLOS
+- Menu inicial        : botao JOGAR (ou ESPACO / ENTER) e botao SAIR
 - Seta esquerda ou A  : cubo para a esquerda
 - Seta direita  ou D  : cubo para a direita
 - Avanco: automatico
 - R (a qualquer momento) ou ESPACO / ENTER (no Game Over): reiniciar
+- ESC                 : voltar ao menu inicial
 
 REGRAS
 - Recolhe moedas douradas (+1 ponto cada).
@@ -48,14 +50,14 @@ SCRIPTS (Assets/Scripts)
 - TrackManager      - pista infinita, obstaculos (com sempre um corredor livre) e moedas
 - TrackSegment      - segmento de pista reutilizavel
 - Obstacle / Coin   - obstaculo (mata) e moeda (gira e e recolhida)
-- GameManager       - pontuacao, distancia, Game Over, reinicio, sons gerados por codigo
-- GameUI            - HUD e ecra de Game Over com botao
+- GameManager       - menu inicial, pontuacao, distancia, Game Over, reinicio, sons gerados por codigo
+- GameUI            - menu inicial, HUD e ecra de Game Over com botao
 - EnvironmentSetup  - skybox, nevoeiro e sombras
 
 EXPERIMENTA (no Inspector, com o jogo parado ou a correr)
 - Player > Rigidbody: Mass, Drag, Use Gravity...
 - Player > PlayerController: Start Speed, Max Speed, Lateral Speed
-- Track > TrackManager: Gap Half Start/End (largura da passagem), Coin Chance...
+- Track > TrackManager: Gap Half Start/End (largura da passagem), Coin Spacing, Coin Row Chance...
 - Main Camera > CameraFollow: Offset (distancia/altura da camara)
 
 NOTA
